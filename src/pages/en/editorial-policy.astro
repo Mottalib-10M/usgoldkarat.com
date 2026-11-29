@@ -5,8 +5,8 @@ import { displayDate } from '../../lib/format';
 const lang = 'en';
 ---
 <PageLayout title={`Editorial policy of ${SITE_NAMES[lang]}: sources, tests, fixes`} description="Which federal laws, FTC guides, IRS pages and state statutes US Gold Karat uses, why it prints no buyer’s prices, how its engine is tested and how an error is corrected." lang={lang} noindex={true} breadcrumbs={[{ label: 'Editorial policy' }]} showAuthor={false}>
+  <header slot="bandeau"><h1 class="text-3xl font-bold text-navy-900 md:text-4xl">Editorial and corrections policy</h1></header>
   <div class="prose prose-slate max-w-none">
-    <h1>Editorial and corrections policy</h1>
     <p>People read these pages just before they hand their gold to a buyer, or when they wonder whether selling an inheritance means a tax bill. A wrong karat fraction, a wrong coin content or an invented “typical buying rate” could cost them money. So every figure on the site is computed from a cited source, never typed into a page.</p>
     <h2>Who is responsible</h2><p>{AUTHOR_NAME}, reachable at <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
     <h2>The sources we use</h2>

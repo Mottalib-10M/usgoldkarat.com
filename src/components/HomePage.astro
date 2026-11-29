@@ -29,7 +29,7 @@ const cats = navCategories(lang, false);
 <PageLayout title={x.title} description={x.description} lang={lang} jsonLd={jsonLd} faqs={x.faqs} sources={sources}>
   {/* Premier écran (testeurs naïfs du 2026-11-14) : le prix du gramme de chaque karat d'abord, au-dessus du
        calculateur ; sur ordinateur à droite du titre, pour que le calculateur reste dans le premier écran. */}
-  <div class="grid gap-x-6 md:grid-cols-[minmax(0,1fr)_26rem]">
+  <div slot="bandeau" class="grid gap-x-6 md:grid-cols-[minmax(0,1fr)_26rem]">
   <div>
   <h1 class="mb-1 text-[1.6rem] font-bold leading-tight text-navy-900 sm:text-3xl">{x.h1}</h1>
   <p class="mb-3 text-navy-700">{x.lead}</p>

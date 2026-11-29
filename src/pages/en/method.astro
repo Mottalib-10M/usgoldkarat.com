@@ -11,7 +11,7 @@ const lang = 'en';
 const L = (k: SourceKey, t?: string) => `<a href="${P.sources[k].url}" target="_blank" rel="nofollow noopener">${t ?? P.sources[k].label.en}</a>`;
 ---
 <PageLayout title="Gold melt value method: spot price, karats, coins and tax" description="How US Gold Karat works out melt values: the gold-api.com spot price and its time, FTC karat fractions, NIST units, US coin contents, IRS rules, state laws." lang={lang} jsonLd={[articleSchema({ title: 'How US Gold Karat works out its values', description: 'Method of US Gold Karat', path: route('method', lang), lang }), breadcrumbSchema([{ name: 'Home', path: route('home', lang) }, { name: 'Method', path: route('method', lang) }])]} breadcrumbs={[{ label: 'Method' }]}>
-  <header class="mb-6"><h1 class="text-3xl font-bold text-navy-900 md:text-4xl">How US Gold Karat works out its values</h1></header>
+  <header slot="bandeau"><h1 class="text-3xl font-bold text-navy-900 md:text-4xl">How US Gold Karat works out its values</h1></header>
   <div class="prose prose-slate max-w-none">
     <p>Every calculator on US Gold Karat calls one engine of pure functions, fed by a parameter file of legal standards, coin contents and tax rules, and by the spot price. No amount is typed into a page. The parameter file was checked against its sources on {displayDate(P.retrieved_at, 'en-US')}; it is updated by hand when a law or a rule changes, and nothing updates it automatically.</p>
     <h2>1. The spot price</h2>

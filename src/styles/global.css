@@ -149,18 +149,24 @@ header nav[aria-label] { background: #0A3161 !important; border-bottom: 5px soli
 header nav[aria-label] > div:first-child, header nav[aria-label] > div:first-child a, header nav[aria-label] > div:first-child button, header nav[aria-label] > div:first-child span { color: #FFFFFF !important; }
 header nav[aria-label] > div:first-child a:hover, header nav[aria-label] .nav-dropdown-trigger:hover { background: rgba(255,255,255,.14) !important; }
 header nav[aria-label] .nav-dropdown-panel, header nav[aria-label] .nav-dropdown-panel * { color: #0F172A !important; }
+/* liens des menus ouverts : foncés sur le panneau blanc (la règle du texte blanc de la barre, plus précise, les rendait blancs sur blanc) */
+header nav[aria-label] > div:first-child .nav-dropdown-panel :is(a, button, span) { color: #0F172A !important; }
 header nav[aria-label] .nav-dropdown-panel { background: #FFFFFF !important; }
 #mobile-menu { background: #FFFFFF !important; }
 #mobile-menu, #mobile-menu a, #mobile-menu span, #mobile-menu button { color: #0F172A !important; }
 header nav[aria-label] img { background: #FFFFFF; border-radius: 7px; padding: 2px; }
-main > div.max-w-6xl > div.grid:has(h1) { background: #0A3161 !important; box-shadow: 0 0 0 100vmax #0A3161; clip-path: inset(-3rem -100vmax 0); margin-top: -1rem !important; padding-top: .5rem !important; padding-bottom: 0 !important; margin-bottom: 0 !important; border: 0 !important; }
-:is(main > div.max-w-6xl > div.grid:has(h1)), :is(main > div.max-w-6xl > div.grid:has(h1)) :not(svg, svg *):not(main > div.max-w-6xl > div.grid:has(h1) > div.mb-3, main > div.max-w-6xl > div.grid:has(h1) > div.mb-3 *) { color: #FFFFFF !important; border-color: rgba(255,255,255,.35) !important; }
-:is(main > div.max-w-6xl > div.grid:has(h1)) a:not(main > div.max-w-6xl > div.grid:has(h1) > div.mb-3, main > div.max-w-6xl > div.grid:has(h1) > div.mb-3 *) { text-decoration: underline; text-decoration-color: #B31942; text-decoration-thickness: 2px; text-underline-offset: 3px; }
-:is(main > div.max-w-6xl > div.grid:has(h1)) h1 { letter-spacing: -0.02em; }
-:is(main > div.max-w-6xl > div.grid:has(h1)) :is(a,li,div,span)[class*="bg-"]:not(main > div.max-w-6xl > div.grid:has(h1) > div.mb-3, main > div.max-w-6xl > div.grid:has(h1) > div.mb-3 *):not(h1) { background: rgba(255,255,255,.12) !important; }
-:is(main > div.max-w-6xl > div.grid:has(h1)) :is(a,button)[class*="bg-"]:not(main > div.max-w-6xl > div.grid:has(h1) > div.mb-3, main > div.max-w-6xl > div.grid:has(h1) > div.mb-3 *) { background: #B31942 !important; color: #FFFFFF !important; border-color: #B31942 !important; text-decoration: none; }
-:is(main > div.max-w-6xl > div.grid:has(h1)) { padding-bottom: 0 !important; }
-main > div.max-w-6xl > div.grid:has(h1) > div.mb-3 { background: #FFFFFF !important; border: 0 !important; border-top: 6px solid #B31942 !important; border-radius: 14px !important; box-shadow: none !important; }
+/* bandeau héros (recette « bandeau unique ») : un seul conteneur peint [data-bandeau] porte fil d'Ariane, titre, chapeau et, sur l'accueil, la carte des cours */
+main [data-bandeau] { background: #0A3161; }
+main [data-bandeau] :not(svg, svg *):not(div.grid > div.mb-3, div.grid > div.mb-3 *) { color: #FFFFFF !important; border-color: rgba(255,255,255,.35) !important; }
+main [data-bandeau] a:not(div.grid > div.mb-3 *, [class*="bg-"]) { text-decoration: underline; text-decoration-color: #B31942; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+main [data-bandeau] h1 { letter-spacing: -0.02em; }
+main [data-bandeau] :is(a,li,div,span)[class*="bg-"]:not(div.grid > div.mb-3, div.grid > div.mb-3 *) { background: rgba(255,255,255,.12) !important; }
+main [data-bandeau] div.grid > div.mb-3 { background: #FFFFFF !important; border: 0 !important; border-top: 6px solid #B31942 !important; border-radius: 14px !important; box-shadow: none !important; margin-bottom: 0 !important; }
+/* accueil (pas de fil d'Ariane) : mêmes marges qu'avant, le calculateur reste dans le premier écran (check-premier-ecran) */
+main [data-bandeau] > div:has(> div.grid:first-child) { padding-top: .5rem; padding-bottom: 0; }
+main [data-bandeau]:has(> div > div.grid:first-child) + div.max-w-6xl { padding-top: 0; }
+/* une page qui commence par une section grisée (contact, légales) la colle au bandeau, sans ruban blanc entre les deux */
+main [data-bandeau] + div.max-w-6xl:has(> :is(section, div.prose, div.clamp):first-child) { padding-top: 0; }
 main astro-island > div[class*="rounded"]:first-child { background: #FFFFFF !important; border-top: 6px solid #B31942 !important; }
 main > div.max-w-6xl > :is(section,div.prose,div.clamp):nth-of-type(odd) { background: #E2E6EC; box-shadow: 0 0 0 100vmax #E2E6EC; clip-path: inset(0 -100vmax); padding-top: 1.2rem; padding-bottom: 1.2rem; }
 main h2:not(footer h2) { color: #0A3161 !important; text-decoration: none; border-bottom: 5px solid #B31942; padding-bottom: .3rem; width: fit-content; }
@@ -177,6 +183,4 @@ footer { background: #061A33 !important; border-top: 6px solid #B31942 !importan
 footer, footer *:not(svg, svg *) { color: #E5E7EB !important; border-color: rgba(255,255,255,.18) !important; }
 footer [class*="bg-"]:not(footer) { background: transparent !important; }
 footer a { text-decoration-color: #B31942 !important; }
-/* simulateur dans le premier écran (check-premier-ecran) : la carte des cours du bandeau ne garde pas de marge basse */
-main > div.max-w-6xl > div.grid:has(h1) > div.mb-3 { margin-bottom: 0 !important; }
 /* === fin de la charte du pays === */
