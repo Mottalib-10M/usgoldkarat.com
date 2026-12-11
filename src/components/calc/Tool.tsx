@@ -105,7 +105,7 @@ function Board({ mini, title, idp = 'b', k: k0 = 14, grams: g0 = 10 }: ToolArgs)
         <div className="-mt-2"><p className="text-xs text-navy-600">Karat (K): the number stamped inside a ring or on a clasp, such as 14K or 585 (585 is the European mark for 14K; the calculator counts 14K as exactly 14/24 gold). No stamp? Choose 10K so the value is not too high. A kitchen scale in grams is fine.</p></div>
       </>}
       result={<>
-        <Big label={`${example ? 'Example: ' : ''}${formatDecimal(w, 3)} ${unitShort} of ${k}K gold is worth`} value={usd(value)} sub={<>The gold itself, at the live price of {timeOf(spot)}. A buyer pays less, because it has to melt and refine it.</>} />
+        <Big label={`${example ? 'Example: ' : ''}${formatDecimal(w, 3)} ${unitShort} of ${k}K gold is worth`} value={usd(value)} sub={<>The gold itself, at the live price of {timeOf(spot)}. A buyer pays less: a US refiner charges to melt and assay the gold before it can be resold.</>} />
         <p className="mt-2 text-sm font-medium text-navy-900">{payRange(value)}</p>
         <p className="mt-2 text-sm text-navy-700">1 gram of {k}K is worth <span className="font-semibold text-navy-900">{usd2(gramPrice(finenessOfKarat(k), oz))}</span> right now; the price of each karat is in the table above the calculator.</p>
       </>}
